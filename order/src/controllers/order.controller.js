@@ -8,7 +8,7 @@ async function createOrder(req, res) {
 
   try {
     //fetch user cart form cart service
-    const cartResponse = await axios.get(`http://localhost:3002/api/cart/`, {
+    const cartResponse = await axios.get(`http://nova-alb-1589535866.ap-south-1.elb.amazonaws.com/api/cart/`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -18,7 +18,7 @@ async function createOrder(req, res) {
       cartResponse.data.cart.items.map(async (item) => {
         return (
           await axios.get(
-            `http://localhost:3001/api/products/${item.productId}`,
+            `http://nova-alb-1589535866.ap-south-1.elb.amazonaws.com/api/products/${item.productId}`,
             {
               headers: {
                 Authorization: `Bearer ${token}`,

@@ -13,11 +13,11 @@ const razorpay = new Razorpay({
 async function createPayment(req, res) {
   const token = req.cookies?.token || req.headers?.authorization?.split(" ")[1];
 
-  try { 
+  try {
     const orderId = req.params.orderId;
 
     const orderResponse = await axios.get(
-      `http://localhost:3003/api/orders/${orderId}`,
+      `http://nova-alb-1589535866.ap-south-1.elb.amazonaws.com/api/orders/${orderId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -45,7 +45,7 @@ async function createPayment(req, res) {
         email: req.user.email,
         orderId: orderId,
         amount: price.amount / 100,
-        currency: price.currency,       
+        currency: price.currency,
         username: req.user.username,
       }),
     ]);
